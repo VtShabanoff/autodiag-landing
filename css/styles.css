@@ -423,3 +423,39 @@ h2{font:600 clamp(1.65rem,2.4vw + 1rem,2.7rem)/1.15 var(--font-d);letter-spacing
   .ticker-track{animation:none}
   .hero h1 .mask > span{transform:none}
 }
+
+/* ============================================================
+   HOTFIX MOBILE — дописать В КОНЕЦ styles.css
+   ============================================================ */
+
+/* Страховка от горизонтального распира */
+html, body { max-width: 100%; }
+
+/* Разрешаем grid/flex-детям сжиматься (главная причина бага) */
+.hero-grid > *,
+.program-grid > *,
+.faq-grid > *,
+.cta-panel > *,
+.case-card > *,
+.numbers-row > * { min-width: 0; }
+
+/* Консоль: заголовок с nowrap больше не распирает блок */
+.con-head  { min-width: 0; }
+.con-title { min-width: 0; }
+.con-volt  { flex: none; }
+.con-lang  { flex-wrap: wrap; }
+
+/* Бейдж и статус-бар переносятся, а не вылезают */
+.badge       { flex-wrap: wrap; row-gap: 6px; }
+.statusbar-in{ flex-wrap: wrap; row-gap: 4px; }
+
+/* Кнопка в герое — на всю ширину на мобильных */
+.hero-cta .btn { width: 100%; }
+
+/* Узкие экраны (Samsung S24 = 360px, старые — 320px) */
+@media (max-width: 400px) {
+  .hero h1   { font-size: clamp(1.55rem, 7.4vw, 2rem); }
+  .hero-sub  { font-size: 15.5px; }
+  .btn-lg    { padding: 16px 22px; font-size: 15.5px; }
+  .chip-float{ display: none; }   /* плавающие чипы на узких экранах не нужны */
+}
