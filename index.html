@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автодиагност — русификация и прошивка авто из Китая | Онлайн-курс</title>
+  <meta name="description" content="Онлайн-курс по русификации и прошивке Chery, Geely, Li Auto, Zeekr. Оригинальные адаптеры, локальные дампы, без взломанного софта.">
+  <meta name="theme-color" content="#0F1115">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B82F6' stroke-width='2'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3Cpath d='M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <noscript><p style="padding:20px;text-align:center;font-family:sans-serif">Для работы сайта включите JavaScript.</p></noscript>
+
+  <!-- ===== СТАТУС-БАР «ДИАГНОСТИЧЕСКИЙ СТЕНД» ===== -->
+  <div class="statusbar">
+    <div class="wrap statusbar-in">
+      <span class="sb-item"><span class="dot dot-teal"></span>Диагностический стенд: онлайн</span>
+      <span class="sb-item sb-mid mono">CAN 500 kbit/s&nbsp;&nbsp;·&nbsp;&nbsp;J2534: OK&nbsp;&nbsp;·&nbsp;&nbsp;12.6 В</span>
+      <span class="sb-item sb-amber"><span class="dot dot-amber"></span>Поток №7 — набор открыт</span>
+    </div>
+  </div>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="header" id="siteHeader">
+    <div class="wrap header-in">
+      <a class="brand" href="#top">
+        <svg class="brand-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+          <path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"></path>
+        </svg>
+        <span class="brand-txt"><span data-bind="brand.name">АВТОДИАГНОСТ</span><small data-bind="brand.tag"></small></span>
+      </a>
+      <nav class="nav">
+        <a href="#program">Программа</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-sm" href="#signup">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+
+        <div class="hero-copy">
+          <div class="badge fx mono" style="--d:.05s"><span class="dot dot-amber"></span><span data-bind="hero.badge"></span></div>
+
+          <h1>
+            <span class="mask"><span style="--d:.12s">Зарабатывай от <em class="acc" data-bind="hero.income" data-format="money">150 000 ₽</em></span></span>
+            <span class="mask"><span style="--d:.26s">на русификации <span data-bind="hero.brands">Chery, Geely и Li Auto</span>.</span></span>
+            <span class="mask"><span class="soft" style="--d:.40s" data-bind="hero.line3">Без выгорания в автосервисе</span></span>
+          </h1>
+
+          <p class="hero-sub fx" style="--d:.55s" data-bind="hero.subtitle"></p>
+
+          <div class="hero-cta fx" style="--d:.68s">
+            <a class="btn btn-lg" href="#signup" data-bind="hero.cta"></a>
+            <p class="micro mono" data-bind="hero.ctaNote"></p>
+          </div>
+
+          <div class="hero-stats fx" style="--d:.8s" id="heroStats"></div>
+        </div>
+
+        <!-- Видеопревью: живая симуляция прошивки (заменяется на <video>, см. README §5) -->
+        <div class="hero-visual fx" style="--d:.45s">
+          <div class="console" id="huConsole">
+            <div class="con-head">
+              <span class="con-dots"><i></i><i></i><i></i></span>
+              <span class="con-title mono" data-bind="hero.consoleTitle"></span>
+              <span class="con-volt mono"><span class="dot dot-teal"></span><span class="volt">12.4 В</span></span>
+            </div>
+            <div class="con-body">
+              <div class="con-lang">
+                <span class="lang-cn">中文界面</span>
+                <span class="lang-arrow">→</span>
+                <span class="lang-ru">Русский ✓</span>
+              </div>
+              <div class="con-progress">
+                <div class="con-track"><div class="con-fill"></div></div>
+                <span class="con-pct mono">0%</span>
+              </div>
+              <div class="con-log" aria-hidden="true"></div>
+              <div class="con-status mono"><span class="dot dot-blue"></span><span class="con-status-txt">подключение …</span></div>
+            </div>
+            <div class="con-foot mono" data-bind="hero.consoleNote"></div>
+          </div>
+          <div class="chip-float cf-1 mono">J2534 · связь установлена</div>
+          <div class="chip-float cf-2 mono">Дамп сохранён · 4.2 GB</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== БЕГУЩАЯ СТРОКА МАРОК ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ===== БЛОК 2: БОЛЬ ===== -->
+    <section class="section" id="pain">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow mono decode" data-bind="pains.label"></p>
+          <h2 data-bind="pains.title"></h2>
+          <p class="lead" data-bind="pains.lead"></p>
+        </div>
+        <div class="pain-grid" id="painsGrid"></div>
+        <div class="outro reveal">
+          <p class="outro-big">«<span data-bind="pains.outro"></span>»</p>
+          <p class="outro-note mono" data-bind="pains.outroNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== БЛОК 3: ПРОГРАММА (ВКЛАДКИ МОДУЛЕЙ) ===== -->
+    <section class="section section-alt" id="program">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow mono decode" data-bind="program.label"></p>
+          <h2 data-bind="program.title"></h2>
+          <p class="lead" data-bind="program.lead"></p>
+        </div>
+        <div class="program-grid reveal">
+          <div class="mod-list" id="moduleList" role="tablist" aria-label="Модули курса"></div>
+          <div class="mod-panel" id="modulePanel" role="tabpanel"></div>
+        </div>
+        <div class="summary mono reveal" id="programSummary"></div>
+      </div>
+    </section>
+
+    <!-- ===== ЦИФРЫ ===== -->
+    <section class="numbers">
+      <div class="wrap"><div class="numbers-row" id="numbersRow"></div></div>
+    </section>
+
+    <!-- ===== БЛОК 4: КЕЙСЫ ===== -->
+    <section class="section" id="cases">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow mono decode" data-bind="cases.label"></p>
+          <h2 data-bind="cases.title"></h2>
+          <p class="lead" data-bind="cases.lead"></p>
+        </div>
+        <div class="cases-list" id="casesList"></div>
+      </div>
+    </section>
+
+    <!-- ===== БЛОК 5: FAQ ===== -->
+    <section class="section section-alt" id="faq">
+      <div class="wrap faq-grid">
+        <aside class="faq-side reveal">
+          <div class="support-card">
+            <p class="eyebrow mono" data-bind="faq.support.label"></p>
+            <h3 data-bind="faq.support.title"></h3>
+            <p data-bind="faq.support.text"></p>
+            <a class="tg-link mono" href="#" data-bind="faq.support.tgLabel" data-bind-href="contacts.telegramUrl"></a>
+          </div>
+        </aside>
+        <div>
+          <div class="sec-head reveal">
+            <p class="eyebrow mono decode" data-bind="faq.label"></p>
+            <h2 data-bind="faq.title"></h2>
+          </div>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== БЛОК 6: ФИНАЛЬНЫЙ ПРИЗЫВ ===== -->
+    <section class="section" id="signup">
+      <div class="wrap">
+        <div class="cta-panel reveal">
+          <div class="cta-copy">
+            <p class="eyebrow mono decode" data-bind="finalCta.label"></p>
+            <h2 data-bind="finalCta.title"></h2>
+            <p class="cta-text">Чтобы уделить внимание каждому студенту в закрытом чате мастеров, мы берём всего <b class="acc" data-bind="finalCta.seatsTotal">25</b> человек в этот поток.</p>
+            <div class="seats">
+              <div class="seats-top mono"><span id="seatsLabel"></span><span id="seatsLeft" class="amber"></span></div>
+              <div class="seats-track"><div class="seats-fill" id="seatsFill"></div></div>
+            </div>
+          </div>
+
+          <div class="cta-form">
+            <form id="leadForm" novalidate>
+              <label class="mono" for="email">Email для программы и брони</label>
+              <div class="form-row">
+                <input type="email" id="email" name="email" required placeholder="ivan@example.ru" autocomplete="email" data-bind-placeholder="finalCta.inputPlaceholder">
+                <button class="btn" type="submit" id="leadBtn" data-bind="finalCta.button"></button>
+              </div>
+              <p class="form-err mono" hidden>Проверьте адрес — похоже, в нём опечатка.</p>
+            </form>
+
+            <div class="form-success" id="formSuccess" hidden>
+              <span class="fs-ico">✓</span>
+              <p class="fs-title" data-bind="finalCta.success"></p>
+              <p class="fs-note mono" data-bind="finalCta.successNote"></p>
+            </div>
+
+            <ul class="guarantees" id="guarantees"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-txt"><span data-bind="brand.name"></span><small data-bind="brand.tag"></small></span>
+          <p class="mono">Русификация и прошивка автомобилей параллельного импорта. Учим мастеров работать чисто.</p>
+        </div>
+        <nav class="footer-nav">
+          <div class="f-col">
+            <h4 class="mono">Разделы</h4>
+            <a href="#program">Программа</a>
+            <a href="#cases">Кейсы</a>
+            <a href="#faq">Вопросы</a>
+            <a href="#signup">Записаться</a>
+          </div>
+          <div class="f-col">
+            <h4 class="mono">Контакты</h4>
+            <a href="#" data-bind="contacts.telegram" data-bind-href="contacts.telegramUrl"></a>
+            <a href="#" data-bind="contacts.email" data-bind-href-mail></a>
+          </div>
+          <div class="f-col">
+            <h4 class="mono">Документы</h4>
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Договор-оферта</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© <span id="year"></span> <span data-bind="brand.name"></span> · <span data-bind="footer.legal"></span></span>
+        <span data-bind="footer.note"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== ЗАКРЕПЛЁННАЯ КНОПКА (ТОЛЬКО МОБИЛЬНЫЕ) ===== -->
+  <div class="mobile-cta" id="mobileCta">
+    <div class="mc-txt mono"><b data-bind="hero.income" data-format="money"></b><span>· поток №7</span></div>
+    <a href="#signup" class="btn btn-sm" data-bind="finalCta.buttonShort"></a>
+  </div>
+
+  <script src="data/site-config.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
